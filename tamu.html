@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Buat Link Tamu · Undangan</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #F4EFE7; --sea: #B7C8D9; --sea-pale: #DCE6EF; --ink: #2C3E5E; --soft: #5D6B82; --line: rgba(44, 62, 94, .2); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Cormorant Garamond", Georgia, serif; font-size: 18px; line-height: 1.5; color: var(--ink); background: var(--paper); }
+    .wrap { width: min(100% - 32px, 980px); margin: 0 auto; padding: 36px 0 60px; }
+    header { text-align: center; margin-bottom: 26px; }
+    header p.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--soft); }
+    h1 { font-family: "Mrs Saint Delafield", cursive; font-weight: 400; font-size: clamp(48px, 10vw, 64px); line-height: 1.1; }
+    header p.lead { max-width: 56ch; margin: 4px auto 0; color: var(--soft); }
+    .grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { background: #FFFDF9; border-radius: 16px; padding: 20px; box-shadow: 0 14px 28px -20px rgba(44, 62, 94, .5); }
+    label { display: grid; gap: 6px; margin-bottom: 14px; }
+    label > span { font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    small { color: var(--soft); font-size: 15px; }
+    input, textarea { width: 100%; font: inherit; font-size: 17px; color: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    textarea { min-height: 200px; resize: vertical; line-height: 1.45; }
+    input:focus, textarea:focus { outline: none; border-color: #7F9CBB; box-shadow: 0 0 0 3px rgba(127, 156, 187, .25); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: var(--ink); color: #fff; }
+    .btn--solid { background: var(--ink); color: #fff; }
+    .btn--wa { background: #1F7A4D; border-color: #1F7A4D; color: #fff; }
+    .btn--wa:hover { background: #17603C; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 26px 0 12px; }
+    .bar h2 { font-size: 22px; }
+    .list { list-style: none; display: grid; gap: 10px; }
+    .guest { background: #FFFDF9; border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; box-shadow: 0 10px 22px -18px rgba(44, 62, 94, .5); }
+    .guest__top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+    .guest__name { font-size: 20px; font-weight: 700; }
+    .guest__meta { font-size: 15px; color: var(--soft); }
+    .guest__link { font-size: 14px; color: var(--soft); word-break: break-all; }
+    .guest__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty { text-align: center; color: var(--soft); font-style: italic; padding: 20px; }
+    .toast { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; opacity: 0; transition: opacity .3s; pointer-events: none; }
+    .toast.is-show { opacity: 1; }
+    a.back { color: var(--ink); }
+  </style>
+  <script src="config.js"></script>
+  <script src="tamu.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Untuk mempelai</p>
+      <h1>Link Tamu</h1>
+      <p class="lead">Tulis daftar tamu, lalu kirim undangan yang sudah berisi nama masing-masing lewat WhatsApp atau salin linknya.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <label>
+          <span>Daftar tamu</span>
+          <textarea id="guests" spellcheck="false" placeholder="Satu tamu per baris"></textarea>
+          <small>Satu tamu per baris. Nomor WhatsApp dan jumlah orang boleh ditambahkan dengan tanda |<br>Contoh: <b>Bapak Ahmad &amp; Keluarga | 081234567890 | 4</b></small>
+        </label>
+      </section>
+      <section class="card">
+        <label>
+          <span>Alamat undangan</span>
+          <input id="base" type="url" inputmode="url">
+          <small>Terisi otomatis. Ganti bila undangan memakai domain sendiri.</small>
+        </label>
+        <label>
+          <span>Pesan WhatsApp</span>
+          <textarea id="template" spellcheck="false"></textarea>
+          <small><b>{nama}</b> diganti nama tamu, <b>{link}</b> diganti link undangannya.</small>
+        </label>
+      </section>
+    </div>
+
+    <div class="bar">
+      <h2 id="count">0 tamu</h2>
+      <div class="guest__actions">
+        <button class="btn" type="button" id="csv">Unduh CSV</button>
+        <button class="btn" type="button" id="reset-template">Pesan awal</button>
+      </div>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p style="text-align:center;margin-top:30px"><a class="back" href="./">Lihat undangan</a></p>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
