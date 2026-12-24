@@ -4,7 +4,8 @@
  * Panduan lengkap ada di README.md.
  */
 const SHEET_NAME = 'RSVP';
-const HEADER = ['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan', 'Nama di link', 'Tampilkan'];
+const HEADER = ['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan', 'Nama di link', 'Kode tiket', 'Tampilkan'];
+const COL_SHOW = 8;
 const STATUS = ['Hadir', 'Tidak hadir', 'Masih ragu'];
 
 function sheet_() {
@@ -34,7 +35,7 @@ function json_(obj) {
 function doGet() {
   const rows = sheet_().getDataRange().getValues().slice(1);
   const data = rows
-    .filter((r) => r[1] && r[6] !== false)
+    .filter((r) => r[1] && r[COL_SHOW - 1] !== false)
     .map((r) => ({
       waktu: r[0] instanceof Date ? r[0].toISOString() : String(r[0]),
       nama: String(r[1]),
@@ -58,8 +59,9 @@ function doPost(e) {
     if (!nama || !hadir) return json_({ ok: false, error: 'Data belum lengkap' });
     const jumlah = hadir === 'Tidak hadir' ? 0 : Math.min(Math.max(parseInt(body.jumlah, 10) || 1, 1), 10);
     const sh = sheet_();
-    sh.appendRow([new Date(), nama, hadir, jumlah, clip_(body.pesan, 500), clip_(body.tamu, 60), true]);
-    sh.getRange(sh.getLastRow(), 7).insertCheckboxes();
+    const kode = hadir === 'Hadir' ? clip_(body.kode, 20) : '';
+    sh.appendRow([new Date(), nama, hadir, jumlah, clip_(body.pesan, 500), clip_(body.tamu, 60), kode, true]);
+    sh.getRange(sh.getLastRow(), COL_SHOW).insertCheckboxes();
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: 'Gagal menyimpan' });

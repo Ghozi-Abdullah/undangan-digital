@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 
-  <script src="config.js?v=1"></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="config.js?v=2"></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body class="is-locked">
 
@@ -42,6 +42,16 @@
     <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></g></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></g></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-4-6-1.5S9 7 12 7c3 0 6-1 6-1.5S14 3 12 7z"/></g></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></g></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><path d="M18 9.5s3-3.1 3-5.2a3 3 0 0 0-6 0c0 2.1 3 5.2 3 5.2z"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h3"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M17.7 2.8v3.8h-3.8M6.3 21.2v-3.8h3.8"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v4.5h18V12a2 2 0 0 1 0-4V3.5H3z" transform="translate(0 2)"/><path d="M14.5 5.5v2M14.5 10v2M14.5 14.5v2"/></g></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
   </svg>
 
@@ -86,6 +96,10 @@
       <p class="caps caps--sm" data-kota></p>
     </div>
     <div class="cover__band band band--top">
+      <span class="cover__seal" aria-hidden="true">
+        <span class="wax wax--l"><i data-mono="1"></i><i data-mono="2"></i></span>
+        <span class="wax wax--r"><i data-mono="1"></i><i data-mono="2"></i></span>
+      </span>
       <p class="cover__to">Kepada Yth. Bapak/Ibu/Saudara/i</p>
       <p class="cover__guest js-guest">Tamu Undangan</p>
       <button class="btn btn--solid" type="button" id="open-invite">
@@ -96,12 +110,29 @@
     </div>
   </section>
 
+  <!-- Perahu penanda posisi baca -->
+  <div class="voyage" aria-hidden="true">
+    <span class="voyage__sea"></span>
+    <svg class="ic voyage__boat"><use href="#i-boat"/></svg>
+  </div>
+
+  <!-- Suara ombak / musik -->
+  <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Nyalakan suara ombak" hidden>
+    <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <svg class="ic sound__off" aria-hidden="true"><use href="#i-mute"/></svg>
+  </button>
+
   <!-- ============ ISI UNDANGAN ============ -->
   <main class="paper" id="isi">
 
     <!-- Pembuka -->
     <section class="hero" id="beranda">
       <div class="hero__scene" data-foto="pembuka" data-eager><svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice"><use href="#scene"/></svg></div>
+      <div class="gulls" aria-hidden="true">
+        <svg class="gull gull--1" viewBox="0 0 40 16"><path d="M2 12 Q10 2 20 10 Q30 2 38 12"/></svg>
+        <svg class="gull gull--2" viewBox="0 0 40 16"><path d="M2 12 Q10 2 20 10 Q30 2 38 12"/></svg>
+        <svg class="gull gull--3" viewBox="0 0 40 16"><path d="M2 12 Q10 2 20 10 Q30 2 38 12"/></svg>
+      </div>
       <div class="hero__content">
         <p class="eyebrow">Welcome to our</p>
         <h2 class="hero__title">Wedding</h2>
@@ -141,6 +172,8 @@
       </blockquote>
     </section>
 
+    <div class="divider" aria-hidden="true"><span></span><svg class="ic"><use href="#i-shell"/></svg><span></span></div>
+
     <!-- Mempelai -->
     <section class="sec couple" id="mempelai">
       <header class="sec-head reveal"><p class="eyebrow">Together with their families</p><h2 class="script-title">Mempelai</h2></header>
@@ -151,15 +184,21 @@
     <section class="sec countdown-sec band band--both" id="hitung">
       <header class="sec-head reveal"><p class="eyebrow">Menuju hari bahagia</p><h2 class="script-title">Save the date</h2></header>
       <div class="countdown reveal" id="countdown" role="timer" aria-live="off">
-        <div><b data-cd="d">0</b><span>Hari</span></div>
-        <div><b data-cd="h">0</b><span>Jam</span></div>
-        <div><b data-cd="m">0</b><span>Menit</span></div>
-        <div><b data-cd="s">0</b><span>Detik</span></div>
+        <div class="stamp cd"><div class="stamp__in"><b data-cd="d">0</b><span>Hari</span></div></div>
+        <div class="stamp cd"><div class="stamp__in"><b data-cd="h">0</b><span>Jam</span></div></div>
+        <div class="stamp cd"><div class="stamp__in"><b data-cd="m">0</b><span>Menit</span></div></div>
+        <div class="stamp cd"><div class="stamp__in"><b data-cd="s">0</b><span>Detik</span></div></div>
       </div>
-      <a class="btn btn--solid reveal" id="calendar" target="_blank" rel="noopener">
-        <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>
-        Simpan ke Kalender
-      </a>
+      <div class="cal-menu reveal">
+        <button class="btn btn--solid" type="button" id="calendar" aria-expanded="false" aria-controls="cal-pop">
+          <svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>
+          Simpan ke Kalender
+        </button>
+        <div class="cal-pop" id="cal-pop" hidden>
+          <a id="cal-google" target="_blank" rel="noopener">Google Calendar</a>
+          <a id="cal-ics" download="undangan-pernikahan.ics">Apple / Outlook (.ics)</a>
+        </div>
+      </div>
     </section>
 
     <!-- Acara -->
@@ -173,12 +212,21 @@
         </div>
         <p class="venue__name" id="venue-name"></p>
         <p class="venue__addr" id="venue-addr"></p>
-        <a class="btn btn--line" id="venue-map" target="_blank" rel="noopener">
-          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
-          Lihat Lokasi
-        </a>
+        <div class="btn-row">
+          <button class="btn btn--line" type="button" id="map-toggle" aria-expanded="false" aria-controls="map">
+            <svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>
+            <span>Lihat Peta</span>
+          </button>
+          <a class="btn btn--solid" id="venue-map" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-route"/></svg>
+            Petunjuk Arah
+          </a>
+        </div>
+        <div class="map" id="map" hidden></div>
       </div>
     </section>
+
+    <div class="divider" aria-hidden="true"><span></span><svg class="ic"><use href="#i-shell"/></svg><span></span></div>
 
     <!-- Rangkaian acara -->
     <section class="sec program">
@@ -204,7 +252,10 @@
     <!-- Kisah -->
     <section class="sec story band band--both" id="kisah">
       <header class="sec-head reveal"><p class="eyebrow">Written by the sea</p><h2 class="script-title">Our Story</h2></header>
-      <ol class="timeline" id="timeline"></ol>
+      <div class="timeline-wrap">
+        <span class="timeline__track" aria-hidden="true"><span class="timeline__fill"></span></span>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
     </section>
 
     <!-- Galeri (otomatis tersembunyi bila tidak ada foto) -->
@@ -237,12 +288,15 @@
           <select name="jumlah" id="f-jumlah"></select>
         </label>
         <label class="field">
-          <span>Ucapan &amp; doa</span>
+          <span class="field__head">Ucapan &amp; doa <small class="counter" id="f-count">0/500</small></span>
           <textarea name="pesan" id="f-pesan" rows="4" maxlength="500" placeholder="Tulis ucapan untuk kedua mempelai"></textarea>
         </label>
+        <div class="chips" id="chips" aria-label="Pilih ucapan cepat"></div>
         <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
         <button class="btn btn--solid btn--block" type="submit" id="f-submit">Kirim Konfirmasi</button>
       </form>
+
+      <div class="ticket" id="ticket" hidden></div>
 
       <div class="wishes reveal">
         <div class="wishes__stats" id="wish-stats"></div>
@@ -257,6 +311,8 @@
       <p class="gift__text reveal" id="gift-text"></p>
       <div class="gift__cards" id="gift-cards"></div>
     </section>
+
+    <div class="divider" aria-hidden="true"><span></span><svg class="ic"><use href="#i-shell"/></svg><span></span></div>
 
     <!-- Penutup -->
     <section class="sec closing reveal">
@@ -273,6 +329,10 @@
       <h2 class="script-title">di tepi laut</h2>
       <svg class="ic closing__heart" aria-hidden="true"><use href="#i-heart"/></svg>
       <p class="closing__names"><span data-nama="1"></span> &amp; <span data-nama="2"></span></p>
+      <button class="btn btn--line closing__share" type="button" id="share">
+        <svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>
+        Bagikan Undangan
+      </button>
       <svg class="closing__sprig" aria-hidden="true"><use href="#sprig-dry"/></svg>
     </section>
 
@@ -283,12 +343,18 @@
 
   <!-- Navigasi bawah -->
   <nav class="dock" aria-label="Navigasi undangan">
+    <span class="dock__pill" aria-hidden="true"></span>
     <a href="#beranda" class="is-active"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Beranda</span></a>
     <a href="#mempelai"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><span>Mempelai</span></a>
     <a href="#acara"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span>Acara</span></a>
     <a href="#ucapan"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Ucapan</span></a>
     <a href="#hadiah"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Hadiah</span></a>
   </nav>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto">
+    <img alt="">
+    <button class="lightbox__close" type="button" aria-label="Tutup foto"><svg class="ic"><use href="#i-close"/></svg></button>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

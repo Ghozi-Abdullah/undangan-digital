@@ -9,7 +9,18 @@ Contoh di repo ini memakai data fiktif (Alfi & Cheryn, Uluwatu, Bali).
 - **Nama tamu di link.** `?to=Nama Tamu` tampil di sampul. `&pax=4` membatasi pilihan jumlah tamu.
 - **RSVP & ucapan.** Status hadir, jumlah orang, dan ucapan tersimpan di Google Sheets. Mempelai bisa menyembunyikan ucapan dari Sheets.
 - **Pembuat link tamu** (`tamu.html`). Tulis daftar nama, lalu kirim lewat WhatsApp atau unduh CSV.
-- **Hitung mundur, simpan ke Google Calendar, dan tombol peta lokasi.**
+- **Hitung mundur dan simpan ke kalender.** Tersedia untuk Google Calendar, Apple, dan Outlook (file .ics, dengan pengingat sehari sebelumnya).
+- **Peta dan petunjuk arah.** Peta bisa dibuka langsung di halaman, atau tamu langsung diarahkan ke Google Maps.
+- **Interaktif.**
+  - Segel lilin retak saat undangan dibuka.
+  - Suara ombak lembut, dibuat langsung oleh browser, dengan tombol untuk mematikannya.
+  - Perahu kecil di bagian atas yang menunjukkan posisi baca.
+  - Polaroid mempelai bisa dibalik untuk melihat cerita singkat.
+  - Garis kisah terisi saat digulir.
+  - Amplop hadiah bisa dibuka.
+  - Foto bisa diperbesar.
+  - Tombol bagikan.
+- **Tiket masuk.** Tamu yang memilih "Hadir" mendapat boarding pass dengan kode QR. Tiket bisa disimpan sebagai gambar dan ditunjukkan ke penerima tamu.
 - **Hadiah digital.** Nomor rekening dan alamat kado, dengan tombol salin.
 - **Responsif.**
   - HP: satu kolom penuh. Posisi miring dan layar pendek juga sudah disesuaikan.
@@ -41,6 +52,10 @@ galeri: ['assets/foto/1.jpg', 'assets/foto/2.jpg'],
 
 Bila kosong, undangan memakai ilustrasi laut.
 
+### Suara & musik
+
+Secara bawaan, suara ombak berbunyi pelan saat undangan dibuka. Untuk memutar lagu sendiri, isi `musik: 'assets/musik.mp3'`. Untuk mematikan suara sepenuhnya, isi `suaraOmbak: false` dan biarkan `musik` kosong.
+
 ## Menyimpan RSVP ke Google Sheets
 
 1. Buat Google Sheets baru, lalu buka **Extensions > Apps Script**.
@@ -51,7 +66,7 @@ Bila kosong, undangan memakai ilustrasi laut.
 4. Klik **Deploy** dan izinkan akses. Salin URL yang berakhiran `/exec`.
 5. Tempel URL itu ke `sheetURL` di `config.js`.
 
-Setiap konfirmasi masuk sebagai satu baris di sheet **RSVP**. Untuk menyembunyikan sebuah ucapan dari undangan, hapus centang di kolom **Tampilkan**.
+Setiap konfirmasi masuk sebagai satu baris di sheet **RSVP**, termasuk **Kode tiket** milik tamu yang hadir. Kodenya bisa dicocokkan dengan tiket yang ditunjukkan tamu. Untuk menyembunyikan sebuah ucapan dari undangan, hapus centang di kolom **Tampilkan**.
 
 Selama `sheetURL` kosong, undangan berjalan dalam **mode demo**: ucapan hanya tersimpan di browser pengunjung.
 
@@ -83,5 +98,6 @@ app.js            nama tamu, hitung mundur, RSVP, ucapan
 config.js         isi undangan
 tamu.html/js      pembuat link tamu
 apps-script/      kode Google Apps Script untuk Sheets
+vendor/           qrcode-generator (MIT) untuk kode QR tiket
 assets/           ikon dan foto
 ```

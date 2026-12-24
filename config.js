@@ -4,8 +4,19 @@
    ========================================================= */
 window.UNDANGAN = {
   // Nama panggilan (tampil besar) dan nama lengkap
-  pria:   { panggilan: 'Alfi',   lengkap: 'Alfi Ramadhan',    keterangan: 'Putra kedua dari Bapak Agus Santoso & Ibu Ratna Dewi', foto: '' },
-  wanita: { panggilan: 'Cheryn', lengkap: 'Cheryn Anastasya', keterangan: 'Putri pertama dari Bapak Hendra Wijaya & Ibu Sri Lestari', foto: '' },
+  // tentang: tampil di balik polaroid saat diketuk. instagram: tanpa @, kosongkan bila tidak ingin ditampilkan.
+  pria: {
+    panggilan: 'Alfi', lengkap: 'Alfi Ramadhan',
+    keterangan: 'Putra kedua dari Bapak Agus Santoso & Ibu Ratna Dewi',
+    tentang: 'Penyuka laut, kopi tubruk, dan foto senja di tepi tebing.',
+    instagram: '', foto: '',
+  },
+  wanita: {
+    panggilan: 'Cheryn', lengkap: 'Cheryn Anastasya',
+    keterangan: 'Putri pertama dari Bapak Hendra Wijaya & Ibu Sri Lestari',
+    tentang: 'Pecinta pantai, buku, dan perjalanan kapal antarpulau.',
+    instagram: '', foto: '',
+  },
   urutan: 'pria-wanita',           // 'pria-wanita' atau 'wanita-pria'
   monogram: ['A', 'C'],
 
@@ -40,6 +51,7 @@ window.UNDANGAN = {
     nama: 'Samudra Cliff Garden',
     alamat: 'Jl. Pantai Suluban, Pecatu, Kuta Selatan, Badung, Bali',
     peta: 'https://www.google.com/maps/search/?api=1&query=Pecatu%2C+Uluwatu%2C+Bali',
+    cariPeta: 'Pecatu, Uluwatu, Bali',   // kata kunci untuk peta & petunjuk arah
   },
 
   // [jam, acara, ikon] — ikon: rings, sun, dinner, music, camera, shell
@@ -74,6 +86,19 @@ window.UNDANGAN = {
   },
 
   batasRSVP: '3 April 2027',
+
+  // Pilihan ucapan yang bisa diketuk tamu
+  ucapanCepat: [
+    'Selamat menempuh hidup baru!',
+    'Barakallahu lakuma wa baraka alaikuma wa jama\'a bainakuma fi khair.',
+    'Semoga sakinah, mawaddah, warahmah.',
+    'Bahagia selalu, sampai jumpa di Uluwatu!',
+  ],
+
+  // Suara: true = suara ombak lembut saat undangan dibuka (tamu bisa mematikannya).
+  // Isi musik dengan 'assets/musik.mp3' untuk memutar lagu sendiri.
+  suaraOmbak: true,
+  musik: '',
 
   // Isi dengan URL Web App Google Apps Script (lihat README) agar RSVP & ucapan
   // tersimpan di Google Sheets. Bila kosong, undangan berjalan dalam mode demo
