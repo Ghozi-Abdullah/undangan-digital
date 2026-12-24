@@ -35,6 +35,11 @@ window.UNDANGAN = {
     pembuka:  { src: 'assets/foto/laut-tebing.webp', posisi: '50% 0%' },    // latar halaman pembuka
     samping:  { src: 'assets/foto/pura-tebing.webp', posisi: '50% 50%' },   // panel kiri di laptop/monitor
     lokasi:   { src: 'assets/foto/laut-tebing.webp', posisi: '50% 66%' },   // bingkai oval di detail acara
+    kanan:    { src: 'assets/foto/laut-tebing.webp', posisi: '50% 80%' },   // panel kanan di laptop/monitor
+    latar:    { src: 'assets/foto/laut-blur.webp' },                        // latar buram di tablet (sisi kiri-kanan)
+    latarHitung: { src: 'assets/foto/pura-tebing.webp', posisi: '50% 2%' },  // latar "Save the date"
+    latarKisah:  { src: 'assets/foto/laut-tebing.webp', posisi: '50% 84%' }, // latar "Our Story"
+    penutup:  { src: 'assets/foto/pura-tebing.webp', posisi: '50% 8%' },    // foto di bagian penutup
     mempelai: [                                                            // latar polaroid mempelai
       { src: 'assets/foto/laut-tebing.webp', posisi: '50% 64%' },
       { src: 'assets/foto/pura-tebing.webp', posisi: '50% 6%' },

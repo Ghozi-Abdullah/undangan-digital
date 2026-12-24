@@ -70,6 +70,9 @@
   $$('[data-tanggal]').forEach((n) => { n.textContent = C.tanggalTeks; });
   $$('[data-kota]').forEach((n) => { n.textContent = C.kota; });
   $('#catatan').textContent = C.catatan;
+  $$('[data-catatan]').forEach((n) => { n.textContent = C.catatan; });
+  $$('[data-hari]').forEach((n) => { n.textContent = part({ weekday: 'long' }); });
+  $$('[data-dmy]').forEach((n) => { n.textContent = `${dd} · ${mm} · ${yyyy}`; });
 
   // Foto asli (bila diisi) menggantikan ilustrasi laut.
   // Isi bisa berupa 'path.jpg' atau { src: 'path.jpg', posisi: '50% 30%' }
@@ -310,9 +313,8 @@
   /* ---------- Efek saat menggulir: perahu, foto pembuka, garis kisah ---------- */
   const heroBox = $('#beranda');
   const heroScene = $('.hero__scene');
-  const voyage = $('.voyage');
-  const boat = $('.voyage__boat');
   const tlWrap = $('.timeline-wrap');
+  const bands = $$('.photo-band__bg');
   const tlFill = $('.timeline__fill');
   let tlItems = [];
   let ticking = false;
@@ -322,12 +324,14 @@
     requestAnimationFrame(() => {
       ticking = false;
       const vh = innerHeight;
-      const max = document.documentElement.scrollHeight - vh;
-      const prog = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      boat.style.transform = `translateX(${(prog * Math.max(0, voyage.clientWidth - 30)).toFixed(1)}px)`;
       if (!reduce) {
         const hb = heroBox.getBoundingClientRect();
         if (hb.bottom > 0) heroScene.style.transform = `translate3d(0, ${(-hb.top * 0.3).toFixed(1)}px, 0)`;
+        bands.forEach((bg) => {
+          const r = bg.parentElement.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > vh) return;
+          bg.style.transform = `translate3d(0, ${((r.top + r.height / 2 - vh / 2) * -0.12).toFixed(1)}px, 0)`;
+        });
       }
       if (!tlItems.length) tlItems = $$('#timeline li');
       const r = tlWrap.getBoundingClientRect();
@@ -338,6 +342,14 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
+
+  /* ---------- Ombak hanya bergerak saat terlihat (hemat baterai) ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const wv = new IntersectionObserver((entries) => {
+      entries.forEach((en) => en.target.classList.toggle('is-moving', en.isIntersecting));
+    });
+    $$('.waves').forEach((n) => wv.observe(n));
+  }
 
   /* ---------- Suara ombak (dibuat langsung di browser) atau musik ---------- */
   const sound = (() => {
@@ -350,6 +362,7 @@
     const label = () => {
       btn.setAttribute('aria-pressed', String(playing));
       const what = C.musik ? 'musik' : 'suara ombak';
+      btn.title = playing ? `Matikan ${what}` : `Nyalakan ${what}`;
       btn.setAttribute('aria-label', playing ? `Matikan ${what}` : `Nyalakan ${what}`);
     };
     function noise(sec, brown) {
@@ -457,11 +470,6 @@
       const txt = String(v);
       if (node.textContent === txt) return;
       node.textContent = txt;
-      if (!reduce && document.body.classList.contains('is-open')) {
-        node.classList.remove('tick');
-        void node.offsetWidth;
-        node.classList.add('tick');
-      }
     });
   };
   tick(); setInterval(tick, 1000);
@@ -586,7 +594,7 @@
     withMsg.slice(0, shown).forEach((w) => {
       const li = el('li', 'wish');
       if (justSent && w.nama === justSent.nama && w.pesan === justSent.pesan) { li.classList.add('is-new'); justSent = null; }
-      const initials = String(w.nama).split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
+      const initials = String(w.nama).split(/\s+/).filter((x) => /\p{L}/u.test(x[0] || '')).slice(0, 2).map((x) => x[0]).join('').toUpperCase();
       const body = el('div', 'wish__body');
       const head = el('div', 'wish__head');
       const tagCls = w.hadir === 'Tidak hadir' ? ' wish__tag--no' : w.hadir === 'Masih ragu' ? ' wish__tag--maybe' : '';
@@ -650,27 +658,6 @@
   });
   if (!chips.childElementCount) chips.hidden = true;
 
-  function burst(from) {
-    if (reduce) return;
-    const r = from.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    const box = el('div', 'burst');
-    const colors = ['#7F9CBB', '#B7C8D9', '#E8DCC8', '#2C3E5E', '#F2C6B4', '#FFFFFF', '#5F82C4'];
-    for (let i = 0; i < 40; i++) {
-      const pt = el('i');
-      const a = Math.random() * Math.PI * 2;
-      const v = 80 + Math.random() * 180;
-      pt.style.cssText = `left:${cx}px;top:${cy}px;--c:${colors[i % colors.length]};`
-        + `--x:${(Math.cos(a) * v).toFixed(0)}px;--y:${(Math.sin(a) * v * 0.7 + 60 + Math.random() * 120).toFixed(0)}px;`
-        + `--r:${(Math.random() * 600 - 300).toFixed(0)}deg;--s:${(6 + Math.random() * 7).toFixed(0)}px;`
-        + `--br:${Math.random() < 0.4 ? '2px' : '50%'};--d:${(1.1 + Math.random() * 0.8).toFixed(2)}s`;
-      box.append(pt);
-    }
-    document.body.append(box);
-    setTimeout(() => box.remove(), 2300);
-  }
-
   /* ---------- Tiket masuk dengan kode QR ---------- */
   const TICKET_KEY = `undangan.tiket.${C.monogram.join('')}`;
   const names = `${order[0].panggilan} & ${order[1].panggilan}`;
@@ -714,7 +701,7 @@
     box.textContent = '';
     const card = el('div', 'ticket__card');
     const head = el('div', 'ticket__head');
-    head.append(el('p', 'eyebrow', 'Boarding pass · Wedding'), el('b', 'ticket__names', names), icon('boat'));
+    head.append(el('p', 'eyebrow', 'Guest pass'), el('b', 'ticket__names', names), el('p', 'ticket__date', `${C.tanggalTeks} · ${C.kota}`));
     const grid = el('dl', 'ticket__grid');
     const row = (k, v, wide) => { const d = el('div', wide ? 'is-wide' : ''); d.append(el('dt', '', k), el('dd', '', v)); grid.append(d); };
     row('Nama tamu', t.nama, true);
@@ -758,7 +745,7 @@
     g.save(); rr(50, 50, W - 100, H - 100, 36); g.clip();
     g.fillStyle = '#2C3E5E'; g.fillRect(50, 50, W - 100, 330); g.restore();
     g.fillStyle = 'rgba(255,255,255,.75)'; g.font = `700 22px ${serif}`;
-    spaced(g, 'BOARDING PASS · WEDDING', 100, 130, 5);
+    spaced(g, 'GUEST PASS', 100, 130, 6);
     g.fillStyle = '#FFFFFF'; g.font = '110px "Mrs Saint Delafield", cursive';
     g.fillText(names, 96, 265);
     g.fillStyle = '#DCE6EF'; g.font = `600 28px ${serif}`;
@@ -815,7 +802,6 @@
     try {
       await sendWish(entry);
       setMsg(hadir === 'Tidak hadir' ? 'Terima kasih atas doa dan ucapannya.' : 'Terima kasih! Konfirmasi Anda sudah kami terima.', 'ok');
-      burst(btn);
       justSent = pesan ? { nama, pesan } : null;
       pesanIn.value = '';
       updCount();

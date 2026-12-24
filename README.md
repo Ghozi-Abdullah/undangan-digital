@@ -14,8 +14,9 @@ Contoh di repo ini memakai data fiktif (Alfi & Cheryn, Uluwatu, Bali).
 - **Interaktif.**
   - Segel lilin retak saat undangan dibuka.
   - Suara ombak lembut, dibuat langsung oleh browser, dengan tombol untuk mematikannya.
-  - Perahu kecil di bagian atas yang menunjukkan posisi baca.
   - Polaroid mempelai bisa dibalik untuk melihat cerita singkat.
+  - Ombak berlapis yang bergerak pelan.
+  - Latar foto laut di bagian Save the date dan Our Story.
   - Garis kisah terisi saat digulir.
   - Amplop hadiah bisa dibuka.
   - Foto bisa diperbesar.
@@ -24,8 +25,8 @@ Contoh di repo ini memakai data fiktif (Alfi & Cheryn, Uluwatu, Bali).
 - **Hadiah digital.** Nomor rekening dan alamat kado, dengan tombol salin.
 - **Responsif.**
   - HP: satu kolom penuh. Posisi miring dan layar pendek juga sudah disesuaikan.
-  - Tablet: kolom di tengah dengan latar motif laut.
-  - Laptop/monitor: panel pemandangan di kiri, undangan di kanan.
+  - Tablet: kolom di tengah dengan latar foto laut yang diburamkan.
+  - Laptop/monitor: undangan di tengah, diapit panel foto laut di kiri dan kanan.
 - **Tanpa framework.** HTML, CSS, dan JavaScript biasa. Ilustrasi berupa SVG, jadi tetap ringan tanpa foto.
 
 ## Mengubah isi undangan
