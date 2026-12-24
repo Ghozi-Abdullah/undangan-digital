@@ -16,9 +16,19 @@ window.UNDANGAN = {
   tanggalTeks: 'Sabtu, 17 April 2027',
   kota: 'Uluwatu, Bali',
 
-  // Foto utama (sampul, pembuka, lokasi). Kosongkan untuk memakai ilustrasi laut.
-  // Contoh: foto: { sampul: 'assets/foto/sampul.jpg', lokasi: 'assets/foto/lokasi.jpg' }
-  foto: { sampul: '', lokasi: '' },
+  // Foto pemandangan. Kosongkan untuk memakai ilustrasi laut.
+  // Isi dengan 'assets/foto/nama.jpg' atau { src: '...', posisi: '50% 30%' } untuk mengatur bagian yang tampil.
+  foto: {
+    sampul:   { src: 'assets/foto/pura-tebing.webp', posisi: '50% 42%' },   // polaroid di sampul
+    perangko: { src: 'assets/foto/laut-tebing.webp', posisi: '88% 72%' },   // perangko kecil di sampul
+    pembuka:  { src: 'assets/foto/laut-tebing.webp', posisi: '50% 0%' },    // latar halaman pembuka
+    samping:  { src: 'assets/foto/pura-tebing.webp', posisi: '50% 50%' },   // panel kiri di laptop/monitor
+    lokasi:   { src: 'assets/foto/laut-tebing.webp', posisi: '50% 66%' },   // bingkai oval di detail acara
+    mempelai: [                                                            // latar polaroid mempelai
+      { src: 'assets/foto/laut-tebing.webp', posisi: '50% 64%' },
+      { src: 'assets/foto/pura-tebing.webp', posisi: '50% 6%' },
+    ],
+  },
 
   catatan: 'Ada kisah cinta yang tertulis di bintang. Kisah kami tertulis di tepi laut.',
 

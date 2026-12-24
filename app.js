@@ -71,10 +71,18 @@
   $$('[data-kota]').forEach((n) => { n.textContent = C.kota; });
   $('#catatan').textContent = C.catatan;
 
-  // Foto asli (bila diisi) menggantikan ilustrasi laut
+  // Foto asli (bila diisi) menggantikan ilustrasi laut.
+  // Isi bisa berupa 'path.jpg' atau { src: 'path.jpg', posisi: '50% 30%' }
+  const fotoImg = (v, alt, eager) => {
+    if (!v) return null;
+    const img = photo(typeof v === 'string' ? v : v.src, alt);
+    if (v.posisi) img.style.objectPosition = v.posisi;
+    if (eager) { img.loading = 'eager'; img.fetchPriority = 'high'; }
+    return img;
+  };
   $$('[data-foto]').forEach((box) => {
-    const src = C.foto && C.foto[box.dataset.foto];
-    if (src) box.replaceChildren(photo(src, `Foto ${order[0].panggilan} & ${order[1].panggilan}`));
+    const img = fotoImg(C.foto && C.foto[box.dataset.foto], '', box.hasAttribute('data-eager'));
+    if (img) box.replaceChildren(img);
   });
 
   // Cap pos
@@ -113,7 +121,9 @@
     const card = el('article', 'person reveal');
     const pol = el('figure', 'polaroid');
     const box = el('div', 'polaroid__img');
-    if (p.foto) box.append(photo(p.foto, p.lengkap));
+    const latar = (C.foto && C.foto.mempelai) || [];
+    if (p.foto) box.append(fotoImg(p.foto, p.lengkap));
+    else if (latar[i]) box.append(fotoImg(latar[i], ''));
     else box.append(scene(), el('span', 'person__initial', p.panggilan[0]));
     pol.append(el('span', 'tape'), box, el('figcaption', '', p.panggilan));
     card.append(pol, el('h3', 'person__full', p.lengkap), el('p', 'person__info', p.keterangan));
