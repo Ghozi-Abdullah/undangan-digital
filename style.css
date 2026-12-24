@@ -1152,7 +1152,7 @@ body.is-open .hero__content > .hero__note { animation-delay: 2.3s; }
 .waves--hero { bottom: -1px; }
 .waves--top { top: -1px; transform: scaleY(-1); }
 .waves--bottom { bottom: -1px; }
-.waves__l { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; animation: drift 28s linear infinite paused; }
+.waves__l { position: absolute; left: 0; bottom: 0; width: 200%; max-width: none; height: 100%; animation: drift 28s linear infinite paused; }
 .waves__l--2 { animation-duration: 20s; animation-direction: reverse; }
 .waves__l--3 { animation-duration: 15s; }
 .waves.is-moving .waves__l { animation-play-state: running; }
@@ -1162,7 +1162,7 @@ body.is-open .hero__content > .hero__note { animation-delay: 2.3s; }
 .waves--hero .waves__l--3 { fill: var(--sea); }
 .waves--top .waves__l--1, .waves--bottom .waves__l--1 { fill: rgba(244, 239, 231, .3); }
 .waves--top .waves__l--2, .waves--bottom .waves__l--2 { fill: rgba(244, 239, 231, .55); }
-.waves--top .waves__l--3, .waves--bottom .waves__l--3 { fill: var(--paper); }
+.waves--top .waves__l--3, .waves--bottom .waves__l--3 { fill: #F1ECE3; }  /* warna kertas setelah tertimpa butiran */
 
 /* Bagian berlatar foto laut */
 .photo-band { position: relative; isolation: isolate; overflow: hidden; margin: 0; padding: 104px var(--gut); color: #fff; text-align: center; }
